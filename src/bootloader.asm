@@ -14,6 +14,7 @@
 org 0h
 
 jmp start
+nop
 
 ; Diskette parameter table
 OEMname db 'pwnageOS'
@@ -84,7 +85,7 @@ start:
     mov word [bx], 7C3Eh    ; Change the offset of the table
 
     sti         ; Turn interupts back on
-    int 13          ; Call int 13 with ax = 0 in order to use the new table
+    int 13h         ; Call int 13h with ax = 0 in order to use the new table
     jb int13_error      ; Check if the call worked, if it didn't we cant continue.
 
 
@@ -193,8 +194,8 @@ read:
     mov bx, namePlaceInDirectory    ; load the place where the name is inside a directory record
 
 file_search_loop:
-    push di
-    push bx
+    push di                 ; filename pointer → first push → [SP+12] → DS:SI in cmpsb
+    push bx                 ; directory entry offset → second push → [SP+10] → ES:DI in cmpsb
     call strcmp             ; compare strings
     add sp, 4               ; clean stack
     test ax, ax             ; check if strings are equal

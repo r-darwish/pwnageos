@@ -6,7 +6,7 @@
 LD = ld
 CC = gcc
 NASM	= nasm
-CFLAGS	= -nostdlib -fno-builtin -fno-stack-protector -m32 -fno-pie
+CFLAGS	= -nostdlib -fno-builtin -fno-stack-protector -m32 -fno-pie -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -mfpmath=387
 OUTPUT	= bin/
 SRC 		= src/
 INCLUDE = include/
