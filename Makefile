@@ -16,6 +16,7 @@ INCLUDE = include/
 
 # --omagic -O 3 
 kernel.bin : main.o kernel_lowlevel.o interrupts.o io.o screen.o memory.o gdt.o tss.o schedule.o irq.o string.o keyboard.o syscall.o dma.o floppy.o
+	mkdir -p bin
 	$(LD) -o $(OUTPUT)$@ --entry=0x200000 -Ttext 0x200000 --oformat binary -m elf_i386 $?
 	make clean
 	make bootloader
@@ -59,7 +60,7 @@ string.o : $(SRC)string.c
 
 irq.o : $(SRC)irq.c tss.o schedule.o
 	$(CC) $(CFLAGS) -c -I$(INCLUDE) -o $@ $(SRC)irq.c
-	
+
 dma.o : $(SRC)dma.c io.o
 	$(CC) $(CFLAGS) -c -I$(INCLUDE) -o $@ $(SRC)dma.c
 	
