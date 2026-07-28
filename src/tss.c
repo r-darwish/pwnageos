@@ -133,7 +133,7 @@ tss_t * get_tss(ulong_t tss_entry_index)
 	tss_entry = get_gdt_entry(tss_entry_index);
 	if (NULL == tss_entry) {
 		/* Error allocating gdt entry */
-		return;
+		return NULL;
 	}
 
 	/* Find the tss */

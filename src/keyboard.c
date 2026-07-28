@@ -7,6 +7,7 @@ Author: Yaniv Oliver (and some Shimi :P)
 #include "schedule.h"
 #include "keyboard.h"
 #include "memory.h"
+#include "io.h"
 #include "screen.h"
 #include "interrupts.h"
 #include "syscall.h"
@@ -274,7 +275,7 @@ bool_t syscall_string_read_echo_recall(registers_t * registers, struct syscall_e
 		if ('\n' == input) {
 			/* Set the null terminator */
 			input = 0;
-			memcpy(registers->edx, &input, 1);
+			memcpy((void *)registers->edx, &input, 1);
 
 			/* Set the length of the string at EAX */
 			registers->eax = registers->edx - registers->eax;
@@ -288,7 +289,7 @@ bool_t syscall_string_read_echo_recall(registers_t * registers, struct syscall_e
 			return FALSE;
 		} else {
 			/* Keep writing on the screen */
-			memcpy(registers->edx, &input, 1);
+			memcpy((void *)registers->edx, &input, 1);
 			registers->edx++;
 
 			////disable_interrupts();
@@ -353,7 +354,7 @@ bool_t syscall_string_write(registers_t * registers, struct syscall_entry_rec * 
 	bool_t restore_interrupts = FALSE;
 
 	/* Get outut char from DL */
-	output = registers->edx;
+	output = (uchar_t *)registers->edx;
 
 	/* Set return value */
 	registers->eax &= 0xFFFFFF00;

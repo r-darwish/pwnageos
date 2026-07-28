@@ -63,7 +63,7 @@ ulong_t init_schedule()
 	g_scheduler_fixed_stack = FALSE;
 
 	/* Process 1*/
-	idle_process_id = create_process(idle, "System");
+	idle_process_id = create_process((ulong_t)idle, "System");
 
 	/* Process 2 */
 	///create_process(idle/*_fourth*/, "Testing simple input");

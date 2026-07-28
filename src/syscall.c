@@ -4,6 +4,7 @@ Author: Shimi G
 */
 
 #include "common.h"
+#include "memory.h"
 #include "interrupts.h"
 
 /* Set the syscall table */
