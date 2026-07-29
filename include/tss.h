@@ -63,6 +63,14 @@ typedef struct tss_entry_rec {
 } tss_entry_t;
 
 /*
+Function name	: init_tss
+Purpose			: Initialize TSS
+Parameters		: None
+Returns			: TRUE - Success, FALSE - Failure
+*/
+bool_t init_tss();
+
+/*
 Function name	: set_tss_available
 Purpose			: Sets the tss entry to available type
 Parameters		: None

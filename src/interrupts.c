@@ -7,11 +7,13 @@ Author: Shimi G.
 #include "irq.h"
 #include "schedule.h"
 #include "tss.h"
+#include "gdt.h"
 
 extern void configure_pic();
 extern void load_ldtr(ushort_t * row);
 extern void load_tr(ushort_t row);
 extern void scheduler_low();
+extern void load_idtr(ushort_t * row);
 
 extern void enable_interrupts();
 extern void disable_interrupts();
@@ -93,12 +95,12 @@ void init_idt()
 	scheduler_tss->ss_0 = KERNEL_DS;
 	scheduler_tss->esp_0 = 0x300000;
 	scheduler_tss->esp = 0x300000;
-	scheduler_tss->eip = scheduler_low;
+	scheduler_tss->eip = (uint_t)scheduler_low;
 	scheduler_tss->io_map = 0xFFFF;
 	//printf(NULL, "[%d]", scheduler_tss_index);
 	//init_call_gate(&g_idt_table[0x30], KERNEL_PRIVILEGE, scheduler_tss_index);
 	//install_call_gate(0x30, KERNEL_PRIVILEGE, scheduler_tss_index);
-	init_interrupt_gate(&g_idt_table[0x30], USER_PRIVILEGE, scheduler_low);
+	init_interrupt_gate(&g_idt_table[0x30], USER_PRIVILEGE, (ulong_t)scheduler_low);
 	enable_irq(0);
 
 	/* Set the idt register value */
@@ -192,7 +194,7 @@ bool_t install_call_gate(ushort_t interrupt_number, ushort_t dpl, ulong_t tss_en
 
 	/* Check DPL */
 	if (dpl != USER_PRIVILEGE && dpl != KERNEL_PRIVILEGE) {
-		return;
+		return FALSE;
 	}
 
 	/* Get the segment selector */

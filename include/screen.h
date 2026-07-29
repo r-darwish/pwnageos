@@ -57,7 +57,7 @@ Purpose			: Initialize screen
 Parameters		: None
 Returns			: TRUE - Success, FALSE - Failure
 */
-bool_t init_screen();
+bool_t init_screen(ulong_t process_id);
 
 /*
 Function name	: set_working_console

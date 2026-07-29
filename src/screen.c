@@ -20,6 +20,8 @@ Author: Shimi G.
 process_t * g_default_process = NULL;	/* Default console if nothing else is found, should be pointing to idle console */
 process_t * g_viewing_process = NULL;	/* The one that viewed currently to the screen */
 
+void screen_update(console_t * console, bool_t forced);
+
 void show_console(console_t * console)
 {
 	/* Declare variables */
@@ -322,7 +324,7 @@ void printf(console_t * console, const char * string, ...)
 					break;
 				case 's':
 					/* Print the character */
-					working_string = va_arg(arguments, int);
+					working_string = va_arg(arguments, uchar_t *);
 
 					/* Iterate string */
 					while ('\0' != (*working_string)) {

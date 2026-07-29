@@ -6,7 +6,7 @@
 LD = ld
 CC = gcc
 NASM	= nasm
-CFLAGS	= -nostdlib -fno-builtin -fno-stack-protector -m32 -fno-pie
+CFLAGS	= -nostdlib -fno-builtin -fno-stack-protector -m32 -fno-pie -mno-sse -mno-sse2 -mno-mmx -mno-3dnow -mfpmath=387
 OUTPUT	= bin/
 SRC 		= src/
 INCLUDE = include/
@@ -43,13 +43,13 @@ gdt.o : $(SRC)gdt.c memory.o
 tss.o : $(SRC)tss.c memory.o gdt.o
 	$(CC) $(CFLAGS) -c -I$(INCLUDE) -o $@ $(SRC)tss.c
 	
-schedule.o : $(SRC)schedule.c syscall.o memory.o tss.o
+schedule.o : $(SRC)schedule.c
 	$(CC) $(CFLAGS) -c -I$(INCLUDE) -o $@ $(SRC)schedule.c
 
-interrupts.o : $(SRC)interrupts.c tss.o
+interrupts.o : $(SRC)interrupts.c
 	$(CC) $(CFLAGS) -c -I$(INCLUDE) -o $@ $(SRC)interrupts.c
 
-syscall.o : $(SRC)syscall.c interrupts.o schedule.o
+syscall.o : $(SRC)syscall.c
 	$(CC) $(CFLAGS) -c -I$(INCLUDE) -o $@ $(SRC)syscall.c
 	
 io.o : $(SRC)io.c
@@ -71,7 +71,7 @@ main.o : $(SRC)main.c kernel_lowlevel.o interrupts.o screen.o io.o memory.o gdt.
 	$(CC) $(CFLAGS) -c -I$(INCLUDE) -o $@ $(SRC)main.c
 
 kernel_lowlevel.o : $(SRC)kernel_lowlevel.asm
-	$(NASM) -f coff -I$(INCLUDE) -o $@ $?
+	$(NASM) -f elf32 -I$(INCLUDE) -o $@ $?
 	
 clean:
 	rm -f *.o

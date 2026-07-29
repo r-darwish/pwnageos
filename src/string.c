@@ -71,7 +71,7 @@ char * strchr(const char *str, int c)
 
 	if ((char)(c) == *str)
 	{
-		return str;
+		return (char *)str;
 	}
 
 	return NULL;
@@ -131,7 +131,7 @@ char * strstr(const char *str, const char *strSearch)
 	{
 		if (0 == strncmp(str, strSearch, strSearchLength))
 		{
-			return str;
+			return (char *)str;
 		}
 
 		str++;

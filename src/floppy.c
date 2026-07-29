@@ -102,7 +102,7 @@ bool_t floppy_reset() {
 
   /* Sense for 4 times */
   for (i = 0; i < 4; i++) {
-    if (TRUE != floppy_command_sense_interrupt(NULL)) {
+    if (TRUE != floppy_command_sense_interrupt()) {
       return FALSE;
     }
   }
@@ -301,7 +301,7 @@ bool_t floppy_command_recalibrate();
 bool_t floppy_command_read_write(uchar_t head, uchar_t cylinder, uchar_t sector)
 {
 	/* Declare variables */	
-	uchar_t data[8];
+	uchar_t data[9];
 	bool_t send_success = FALSE;
 	ulong_t retries = 0;
 
@@ -556,7 +556,7 @@ bool_t floppy_syscall_read(registers_t * registers, struct syscall_entry_rec * s
 	/* Recalibrate */
 	floppy_command_recalibrate();
 
-	dma_start(2, 0x1000, 9, 8);
+	dma_start(2, (void *)0x1000, 9, 8);
 	
 	floppy_command_read_write(0, 0, 1);
 
